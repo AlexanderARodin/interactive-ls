@@ -17,6 +17,7 @@ aliase ils='cd "$(/path/to/ils -p)"'
 # keys
 - q: exit
 - j/k: move
+- h/l: out/in directory
 - J/K: half-page
 - g/G: home/end
 - i/e: edint/view via vim/less
