@@ -4,8 +4,6 @@
 export LC_ALL=C
 # -- import funtions --
 FLAGS=$1
-#BIN_PATH=$(command -v -- "$0" || printf '%s' "./$0")
-#LIB_DIR=$(CDPATH= cd -- "$BIN_PATH.d" && pwd)
 SCRIPT_PATH=$(readlink -f -- "$0")
 LIB_DIR=${SCRIPT_PATH}.d
 . "$LIB_DIR/get_term_height"
@@ -20,13 +18,13 @@ LIB_DIR=${SCRIPT_PATH}.d
 # -------- INIT / EXIT  --------
 
 # Save original terminal settings
-echo "--> sfm" >&2
+#echo "--> sfm" >&2
 OLD_STTY=$(stty -g)
 
 cleanup() {
     stty "$OLD_STTY"
     printf '\033[?25h\033[?1049l' >&2
-	echo "<-- sfm" >&2
+	#echo "<-- sfm" >&2
 	[ "$FLAGS" = "-p" ] && echo "$PWD"
 }
 trap cleanup EXIT INT TERM
