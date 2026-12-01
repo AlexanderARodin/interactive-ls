@@ -1,6 +1,10 @@
 # interactive-ls (ils)
 interactive wrapper over `ls` to view the file system inspired by ViFM
 
+# requirements
+- POSIX shell
+- `readlink` command
+
 # tricks for auto-cd into last directory
 add into `~/.bashrc`
 ```bashrc
